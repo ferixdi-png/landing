@@ -367,4 +367,26 @@ if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(e
 /* Native interactions remain fully functional even when optional animation CDN is unavailable. */
 function getScript(src){return new Promise((ok,fail)=>{let el=document.createElement('script');el.src=src;el.async=true;el.onload=ok;el.onerror=fail;document.head.appendChild(el)})}
 if(!reduce&&innerWidth>1000&&!navigator.connection?.saveData){addEventListener('load',()=>{Promise.resolve().then(()=>getScript('https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js')).then(()=>getScript('https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js')).then(()=>{if(!window.gsap||!window.ScrollTrigger)return;gsap.registerPlugin(ScrollTrigger);gsap.fromTo('.product-shot img',{scale:1.04,y:5},{scale:1.04,y:-5,ease:'none',scrollTrigger:{trigger:'.product-shot',start:'top bottom',end:'bottom top',scrub:.6}});}).catch(()=>{})},{once:true})}
-function revealHash(){let id=decodeURIComponent(location.hash.slice(1));let el=document.getElementById(id);if(!el)return;let d=el.closest('details.deep')||el.querySelector('details.deep');if(d)d.open=true;}document.addEventListener('click',e=>{let a=e.target.closest('a[href^="#"]');if(!a)return;let el=document.getElementById(a.hash.slice(1));if(el){let d=el.closest('details.deep')||el.querySelector('details.deep');if(d)d.open=true;}});addEventListener('hashchange',revealHash);revealHash();</script></body></html>
+function revealHash(){let id=decodeURIComponent(location.hash.slice(1));let el=document.getElementById(id);if(!el)return;let d=el.closest('details.deep')||el.querySelector('details.deep');if(d)d.open=true;}document.addEventListener('click',e=>{let a=e.target.closest('a[href^="#"]');if(!a)return;let el=document.getElementById(a.hash.slice(1));if(el){let d=el.closest('details.deep')||el.querySelector('details.deep');if(d)d.open=true;}});addEventListener('hashchange',revealHash);revealHash();</script><script id="ferixdi-referral">
+(function () {
+  'use strict';
+  const ref = new URLSearchParams(location.search).get('ref');
+  if (!ref || !/^[a-z0-9][a-z0-9_-]{0,63}$/.test(ref)) return;
+  document.querySelectorAll('a[href]').forEach(function (link) {
+    try {
+      const url = new URL(link.href);
+      if (url.protocol !== 'https:' || url.hostname !== 't.me' || url.pathname !== '/ferixdiii') return;
+      const label = link.textContent.trim();
+      const fallback = /тест/i.test(label) ? 'Хочу получить тестовый доступ к FERIXDI Threads.'
+        : /созвон/i.test(label) ? 'Хочу обсудить FERIXDI Threads на созвоне.'
+        : /доступ|7 500/i.test(label) ? 'Хочу подключить FERIXDI Threads.'
+        : 'Здравствуйте! Интересует FERIXDI Threads.';
+      let message = url.searchParams.get('text') || fallback;
+      if (!message.includes('[ref: ' + ref + ']')) message += '\n\n[ref: ' + ref + ']';
+      url.searchParams.set('text', message);
+      link.href = url.toString();
+    } catch (_) {}
+  });
+})();
+</script>
+</body></html>
